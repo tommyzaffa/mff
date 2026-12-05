@@ -81,7 +81,6 @@ window.MFF_I18N.en = {
     news18Link: "Discover the film",
     news18Date: "4 October 2026",
     news18Alt: "The poster of Let’s Play Ball and its director Dayu",
-    heroPlace: "Cinema Lux, Massagno (Lugano)",
     aboutEyebrow: "Festival presentation",
     aboutTitle: "The first film festival in Switzerland entirely dedicated to AI",
     aboutP1: "The Merge Film Festival is Switzerland's first film festival dedicated to artificial intelligence.",

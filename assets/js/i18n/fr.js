@@ -77,7 +77,6 @@ window.MFF_I18N.fr = {
     news18Link: "Découvrir le film",
     news18Date: "4 octobre 2026",
     news18Alt: "L’affiche de Let’s Play Ball et son réalisateur Dayu",
-    heroPlace: "Cinema Lux, Massagno (Lugano)",
     aboutEyebrow: "Présentation du festival",
     aboutTitle: "Premier festival de cinéma entièrement dédié à l’IA en Suisse",
     aboutP1: "Le Merge Film Festival est le premier festival de cinéma en Suisse dédié à l’intelligence artificielle.",

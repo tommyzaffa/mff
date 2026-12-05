@@ -23,8 +23,8 @@
        the English fallback in the markup never flashes (app.js removes the
        class; 3 s at most), and start downloading that language right away.
        Same choice as resolveInitialLang() in app.js. -->
-  <script>(function(){var d=document.documentElement,l=null;try{l=localStorage.getItem("mff_lang")}catch(e){}if(["en","it","fr","de"].indexOf(l)<0)l=(navigator.language||"en").slice(0,2).toLowerCase();if(["it","fr","de"].indexOf(l)>=0){d.classList.add("i18n-pending");setTimeout(function(){d.classList.remove("i18n-pending")},3000);var k=document.createElement("link");k.rel="preload";k.as="script";k.href="assets/js/i18n/"+l+".js?v=75";document.head.appendChild(k)}})();</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=87" />
+  <script>(function(){var d=document.documentElement,l=null;try{l=localStorage.getItem("mff_lang")}catch(e){}if(["en","it","fr","de"].indexOf(l)<0)l=(navigator.language||"en").slice(0,2).toLowerCase();if(["it","fr","de"].indexOf(l)>=0){d.classList.add("i18n-pending");setTimeout(function(){d.classList.remove("i18n-pending")},3000);var k=document.createElement("link");k.rel="preload";k.as="script";k.href="assets/js/i18n/"+l+".js?v=76";document.head.appendChild(k)}})();</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=88" />
   <link rel="icon" href="assets/img/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
@@ -58,20 +58,14 @@
   <div id="bgMesh"></div>
   <div id="bgGrain"></div>
 
-  <!-- Hero video (language-specific, desktop + mobile via app.js).
-       The venue line lives in here rather than in <main> so it is pinned with
-       the footage instead of scrolling away from it, and .hero__frame repeats
-       the video's object-fit: cover crop so the line stays welded to the
-       title that is burned into the footage. -->
+  <!-- Hero video: the festival intro, silent, played ONCE when the opening
+       curtain lifts (straight away when there is no curtain) and then held on
+       its last frame, the MERGE logo. No autoplay/loop attributes on purpose:
+       app.js initHeroVideo() decides when it starts. -->
   <div class="bg">
     <video class="bg__video" id="heroVideo" muted playsinline preload="auto" aria-hidden="true"
-           data-base="assets/video/hero"
-           poster="assets/img/hero-poster.jpg"></video>
-    <div class="hero__stage">
-      <div class="hero__frame">
-        <p class="hero__venue" data-i18n="home.heroPlace">Cinema Lux, Massagno (Lugano)</p>
-      </div>
-    </div>
+           src="assets/video/hero-intro.mp4"
+           poster="assets/img/hero-intro-poster.jpg"></video>
     <div class="bg__overlay" aria-hidden="true"></div>
   </div>
 
@@ -573,8 +567,8 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="assets/js/i18n/en.js?v=75"></script>
-  <script src="assets/js/app.js?v=14"></script>
+  <script src="assets/js/i18n/en.js?v=76"></script>
+  <script src="assets/js/app.js?v=15"></script>
 
   <!-- Google Maps -->
   <script>

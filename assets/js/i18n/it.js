@@ -77,7 +77,6 @@ window.MFF_I18N.it = {
     news18Link: "Scopri il film",
     news18Date: "4 ottobre 2026",
     news18Alt: "La locandina di Let’s Play Ball e il regista Dayu",
-    heroPlace: "Cinema Lux, Massagno (Lugano)",
     aboutEyebrow: "Presentazione festival",
     aboutTitle: "Primo festival cinematografico interamente dedicato all’AI in Svizzera",
     aboutP1: "Il Merge Film Festival è il primo festival cinematografico in Svizzera dedicato all’intelligenza artificiale.",

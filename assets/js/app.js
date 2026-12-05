@@ -554,99 +554,71 @@
     window.addEventListener("load", layout);
   }
 
-  /* ---------------- hero video (language-specific) ---------------- */
+  /* ---------------- hero video ----------------
+     The festival intro (one file, no audio, no language variants) plays ONCE:
+     it starts when the opening curtain lifts (mff:intro-reveal) or straight
+     away on visits without the curtain, and when it ends it simply stays on
+     its last frame, the MERGE logo. Nothing here loops or rewinds it, and
+     once it has started nothing may start it again. */
   function initHeroVideo() {
     var v = $("#heroVideo");
     if (!v) return;
-    var base = v.getAttribute("data-base") || "";
     var root = document.documentElement;
-    var LOOP_START_DESKTOP = 0;
-    var LOOP_START_MOBILE = 0;
-    /* Portrait windows get the 9:16 cut even above 700px: the 16:9 one would
-       have to crop its burned-in title. Must match the media query in style.css. */
-    function device() { return window.matchMedia("(max-width: 700px), (max-aspect-ratio: 1/1)").matches ? "mobile" : "desktop"; }
-    function loopStartSeconds() { return device() === "mobile" ? LOOP_START_MOBILE : LOOP_START_DESKTOP; }
+    v.defaultMuted = true; v.muted = true;
+    var started = false;
+    v.addEventListener("playing", function () { started = true; removeGestureListeners(); });
 
     // Some environments (notably iOS Low Power / energy-saving mode) block
     // programmatic playback even for muted, inline video. We keep a gesture
-    // fallback armed after the intro so the first interaction starts the video.
+    // fallback armed after the curtain so the first interaction starts it.
     var gestureArmed = false;
     var GESTURE_EVENTS = ["pointerdown", "touchstart", "touchend", "click", "keydown", "scroll", "wheel"];
     function removeGestureListeners() {
+      if (!gestureArmed) return;
       gestureArmed = false;
       GESTURE_EVENTS.forEach(function (ev) {
         window.removeEventListener(ev, onFirstGesture, true);
       });
     }
     function armGestureFallback() {
-      if (gestureArmed) return;
+      if (gestureArmed || started) return;
       gestureArmed = true;
       GESTURE_EVENTS.forEach(function (ev) {
         window.addEventListener(ev, onFirstGesture, { capture: true, passive: true });
       });
     }
     function onFirstGesture() {
-      if (!v.paused) { removeGestureListeners(); return; }
-      v.muted = true;
-      var p = v.play();
-      if (p && p.then) {
-        p.then(function () { if (!v.paused) removeGestureListeners(); }).catch(function () {});
-      } else if (!v.paused) {
-        removeGestureListeners();
-      }
+      if (started || v.ended) { removeGestureListeners(); return; }
+      play();
     }
-    function tryPlay() {
+    function play() {
       v.muted = true; // a muted video is far more likely to be allowed to play
-      // Always keep a gesture fallback armed: if playback is blocked, the first
-      // scroll or tap after the intro will start the video.
-      armGestureFallback();
       var p = v.play();
-      if (p && p.then) {
-        p.then(function () { if (!v.paused) removeGestureListeners(); }).catch(function () {});
-      }
+      if (p && p.catch) p.catch(function () {});
     }
-    var waitingForIntro = false;
-    var pendingPlayAfterIntro = false;
-    function requestPlay() {
-      if (root.classList.contains("intro-armed")) {
-        pendingPlayAfterIntro = true;
-        if (!waitingForIntro) {
-          waitingForIntro = true;
-          window.addEventListener("mff:intro-reveal", function () {
-            waitingForIntro = false;
-            if (!pendingPlayAfterIntro) return;
-            pendingPlayAfterIntro = false;
-            try { v.currentTime = 0; } catch (e) {}
-            tryPlay();
-          }, { once: true });
-        }
-        return;
-      }
-      tryPlay();
+    function start() {
+      if (started) return;
+      armGestureFallback();
+      play();
     }
 
-    function load(lang) {
-      var src = base + "-" + device() + "-" + lang + ".mp4";
-      if (v.getAttribute("src") === src) return;
-      v.defaultMuted = true; v.muted = true;
-      v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
-      v.setAttribute("src", src); v.load();
-      requestPlay();
-    }
-    window.onLangApplied = function (lang) { load(lang); };
-    load(document.documentElement.dataset.lang || "en");
+    // Tall phones: from the black beat before the closing logo, style.css
+    // shrinks the video so the whole logo fits (.bg.is-logo). timeupdate
+    // fires every ~250 ms, so the switch lands inside the 0.9 s of black.
+    var LOGO_AT = 12.0;
+    var stage = v.parentNode;
+    function frameLogo() { stage.classList.toggle("is-logo", v.ended || v.currentTime >= LOGO_AT); }
+    ["timeupdate", "seeked", "ended"].forEach(function (ev) { v.addEventListener(ev, frameLogo); });
 
-    var resizeTimer;
-    window.addEventListener("resize", function () {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () { load(document.documentElement.dataset.lang || "en"); }, 250);
-    });
-    v.addEventListener("ended", function () {
-      try {
-        var LS = loopStartSeconds();
-        v.currentTime = isFinite(v.duration) && v.duration > LS ? LS : 0;
-      } catch (e) {}
-      requestPlay();
+    if (root.classList.contains("intro-armed")) {
+      window.addEventListener("mff:intro-reveal", start, { once: true });
+    } else {
+      start();
+    }
+    // iOS pauses the video when the tab goes to the background and does not
+    // resume it: finish the intro when the page is visible again.
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && started && v.paused && !v.ended) play();
     });
   }
 

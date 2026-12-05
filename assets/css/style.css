@@ -380,6 +380,12 @@ body:not(.home-page) main > .section:not(.page-hero--photo) { background: transp
   line-height: 1.2;
   color: var(--ink);
 }
+/* Over the home hero video (header still transparent) the wordmark goes light
+   like the rest of the bar: the intro ends on near-black, where ink vanishes. */
+.home-page .site-header[data-header-theme="violet"]:not(.is-scrolled) .brand__text {
+  color: var(--paper);
+  text-shadow: 0 1px 12px rgba(15, 15, 18, 0.35);
+}
 .nav__actions { display: flex; align-items: center; gap: 12px; }
 .nav__actions,
 .nav__dropdown,
@@ -776,7 +782,7 @@ body:not(.home-page) main > .section:not(.page-hero--photo) { background: transp
 .nav__panel a.nav__sub-link[aria-current="page"] .nav__sub-label { opacity: 1; }
 
 /* ============================================================
-   Hero (home) — language-specific video for desktop + mobile
+   Hero (home) — the festival intro video, one 16:9 cut for every screen
    ============================================================ */
 /* The hero video is PINNED (fixed) behind everything and never scrolls.
    The crossfade canvas (#bgCanvas) sits ABOVE it and starts transparent on
@@ -790,73 +796,38 @@ body:not(.home-page) main > .section:not(.page-hero--photo) { background: transp
   z-index: -4;
   overflow: hidden;
   pointer-events: none;
-  /* Where the cover crop is anchored (0 = left/top, 1 = right/bottom), shared
-     by the video and .hero__frame. The title is burned into the left of the
-     16:9 cut, so a centred crop sliced "MERGE" in any window narrower than
-     ~3:2; anchoring near the left keeps it whole down to a square window. */
-  --hero-x: 0.1;
-  --hero-y: 0.5;
+  display: flex; align-items: center;
 }
+/* Centred cover crop of the 16:9 intro on every screen. */
 .bg__video {
   width: 100%; height: 100%;
   object-fit: cover;
-  object-position: calc(var(--hero-x) * 100%) calc(var(--hero-y) * 100%);
+  object-position: 50% 50%;
 }
+/* On a tall phone that crop is ~500 of the 1080 source px wide and slices the
+   outer letters of the closing MERGE logo (494 px). app.js adds .is-logo on
+   the black beat just before the logo (11.9–12.7 s), and the video then
+   shrinks to at most 170vw tall, so ~635 source px — the whole logo — fit,
+   on the frame's own near-black with its top and bottom edges feathered in.
+   The reframing happens inside the black, so it is never seen. Screens wider
+   than 10:17 are already tall enough and are left alone. */
+@media (max-aspect-ratio: 10/17) {
+  .bg.is-logo { background: #020204; }
+  .bg.is-logo .bg__video {
+    height: min(100%, 170vw);
+    -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+  }
+}
+/* Shade only the top (header) and bottom ("Scroll" cue) bands: the middle of
+   the intro, and the white logo it ends on, stay exactly as graded. */
 .bg__overlay {
   position: absolute; inset: 0;
   background:
-    linear-gradient(180deg, rgba(15,15,18,0.30), rgba(46,27,84,0.20) 45%, rgba(15,15,18,0.55));
+    linear-gradient(180deg, rgba(15,15,18,0.40), rgba(15,15,18,0) 24%,
+                    rgba(15,15,18,0) 74%, rgba(15,15,18,0.45));
 }
 
-/* Venue line, welded to the type burned into the hero video.
-   .hero__frame is sized with the same rule the browser applies for
-   object-fit: cover on a 16:9 (desktop) / 9:16 (mobile) source, and placed
-   the way object-position places it, so a percentage inside it lands on the
-   same pixel as in the footage. It sits under .bg__overlay so it picks up
-   exactly the same tint as the footage. */
-.hero__stage {
-  position: absolute; inset: 0; overflow: hidden;
-}
-.hero__frame {
-  --frame-w: max(100%, 177.7778svh);
-  --frame-h: max(100%, 56.25vw);
-  position: absolute;
-  width: var(--frame-w);
-  height: var(--frame-h);
-  left: calc((100% - var(--frame-w)) * var(--hero-x));
-  top: calc((100% - var(--frame-h)) * var(--hero-y));
-}
-/* Type matched to the subtitle in the footage: Sora 400, cap height 16px at
-   the native 1920px width, tracked to the same measured line widths. With
-   line-height 1 the cap top sits 0.11em below the box top, which is what the
-   top offsets below already account for. */
-.hero__venue {
-  position: absolute;
-  left: 7.708%;
-  top: 66.906%;
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: calc(max(100vw, 177.7778svh) * 0.011417);
-  line-height: 1;
-  letter-spacing: 0.088em;
-  text-transform: uppercase;
-  color: #675f76;
-  white-space: nowrap;
-}
-/* The 9:16 cut, also for portrait windows wider than 700px (iPads, a tall
-   desktop window) — app.js device() uses the same query. Its title sits at the
-   top, so a tall-ish crop keeps the top and gives up the chin. */
-@media (max-width: 700px), (max-aspect-ratio: 1/1) {
-  .bg { --hero-x: 0.5; --hero-y: 0.1; }
-  .hero__frame { --frame-w: max(100%, 56.25svh); --frame-h: max(100%, 177.7778vw); }
-  .hero__venue {
-    left: 50%; top: 35.015%;
-    transform: translateX(-50%);
-    font-size: calc(max(100vw, 56.25svh) * 0.022833);
-    letter-spacing: 0.078em;
-  }
-}
 /* On the home page the fixed video IS the hero backdrop. The crossfade
    canvas starts transparent over the hero and fades in (cream <-> violet)
    as the content sections scroll up — driven by app.js. */
