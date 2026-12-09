@@ -11,8 +11,8 @@
        the English fallback in the markup never flashes (app.js removes the
        class; 3 s at most), and start downloading that language right away.
        Same choice as resolveInitialLang() in app.js. -->
-  <script>(function(){var d=document.documentElement,l=null;try{l=localStorage.getItem("mff_lang")}catch(e){}if(["en","it","fr","de"].indexOf(l)<0)l=(navigator.language||"en").slice(0,2).toLowerCase();if(["it","fr","de"].indexOf(l)>=0){d.classList.add("i18n-pending");setTimeout(function(){d.classList.remove("i18n-pending")},3000);var k=document.createElement("link");k.rel="preload";k.as="script";k.href="../../assets/js/i18n/"+l+".js?v=76";document.head.appendChild(k)}})();</script>
-  <link rel="stylesheet" href="../../assets/css/style.css?v=88" />
+  <script>(function(){var d=document.documentElement,l=null;try{l=localStorage.getItem("mff_lang")}catch(e){}if(["en","it","fr","de"].indexOf(l)<0)l=(navigator.language||"en").slice(0,2).toLowerCase();if(["it","fr","de"].indexOf(l)>=0){d.classList.add("i18n-pending");setTimeout(function(){d.classList.remove("i18n-pending")},3000);var k=document.createElement("link");k.rel="preload";k.as="script";k.href="../../assets/js/i18n/"+l+".js?v=77";document.head.appendChild(k)}})();</script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=89" />
   <link rel="icon" href="../../assets/img/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png">
@@ -53,6 +53,7 @@
           </div>
           <a href="../../gallery/index.html" data-i18n="nav.gallery">Gallery</a>
           <a href="../../press/index.html" data-i18n="nav.press">Press</a>
+          <a href="../../contact/authors/index.html" data-i18n="nav.team">Team</a>
           <a href="../../contact/index.html" data-i18n="nav.contact">Contact</a>
           <div class="nav__panel-lang" aria-label="Language switch">
             <a data-lang="it" href="#">IT</a><a data-lang="en" href="#">EN</a><a data-lang="fr" href="#">FR</a><a data-lang="de" href="#">DE</a>
@@ -76,19 +77,19 @@
         <nav class="authors-index" aria-label="Team areas">
           <a class="authors-index__item" href="#direction" data-i18n="authors.catDirectionTitle">Direction</a>
           <a class="authors-index__item" href="#festival-team" data-i18n="authors.catTeamTitle">Festival team</a>
-          <a class="authors-index__item" href="#selection" data-i18n="authors.catSelectionTitle">Film selection</a>
+          <a class="authors-index__item" href="#selection" data-i18n="authors.catSelectionTitle">Programming</a>
         </nav>
       </div>
     </section>
 
-    <!-- Direction -->
+    <!-- Direction: the two founders (Partner Book 2027) -->
     <section class="section is-on-violet author-group" id="direction" data-bg="violet">
       <span class="stain stain--tl" aria-hidden="true"></span>
       <div class="container">
         <header class="author-group__header reveal">
           <p class="author__eyebrow" data-i18n="authors.catEyebrow">Team area</p>
           <h2 class="section__title" data-i18n="authors.catDirectionTitle">Direction</h2>
-          <p class="section__desc" data-i18n="authors.catDirectionText">Artistic and operational direction of the festival.</p>
+          <p class="section__desc" data-i18n="authors.catDirectionText">The festival's two founders, from the artistic vision to its strategy and public voice.</p>
           <nav class="authors-index authors-index--compact" aria-label="Direction profiles">
             <a class="authors-index__item" href="#dario">Dario Cirrincione</a>
             <a class="authors-index__item" href="#francesco">Francesco Poloni</a>
@@ -100,7 +101,7 @@
             <div class="author__body">
               <p class="author__eyebrow" data-i18n="authors.eyebrow">Organising team</p>
               <h3 class="author__name">Dario Cirrincione</h3>
-              <p class="section__desc" data-i18n="authors.role1">CEO &amp; Artistic Director</p>
+              <p class="section__desc" data-i18n="authors.role1">CEO · Artistic Director</p>
               <p data-i18n="authors.bio1">A Swiss director, writer, audiovisual programmer and producer, Dario Cirrincione serves as General Manager and Artistic Director of the Merge Film Festival.</p>
             </div>
           </article>
@@ -109,99 +110,69 @@
             <div class="author__body">
               <p class="author__eyebrow" data-i18n="authors.eyebrow">Organising team</p>
               <h3 class="author__name">Francesco Poloni</h3>
-              <p class="section__desc" data-i18n="authors.role2">COO &amp; Artistic Director</p>
-              <p data-i18n="authors.bio2">A Swiss director, writer, audiovisual programmer and producer, Francesco Poloni serves as Chief Operating Officer and Artistic Director of the Merge Film Festival.</p>
+              <p class="section__desc" data-i18n="authors.role2">CCO · Communication</p>
+              <p data-i18n="authors.bio2">A Swiss director, writer, audiovisual programmer and producer, Francesco Poloni founded the Merge Film Festival association with Dario Cirrincione and now serves as its CCO, in charge of communication.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Festival team -->
+    <!-- Festival team: operations and technology -->
     <section class="section is-on-cream author-group" id="festival-team" data-bg="cream">
       <div class="container">
         <header class="author-group__header reveal">
           <p class="author__eyebrow" data-i18n="authors.catEyebrow">Team area</p>
           <h2 class="section__title" data-i18n="authors.catTeamTitle">Festival team</h2>
-          <p class="section__desc" data-i18n="authors.catTeamText">Communication and technology give the festival its public voice and digital backbone.</p>
+          <p class="section__desc" data-i18n="authors.catTeamText">Operations and technology keep the festival running, from logistics on site to its digital backbone.</p>
           <nav class="authors-index authors-index--compact" aria-label="Festival team profiles">
+            <a class="authors-index__item" href="#manila">Manila Tunesi</a>
             <a class="authors-index__item" href="#thomas">Thomas Zaffalon</a>
-            <a class="authors-index__item" href="#davide">Davide Macchi</a>
           </nav>
         </header>
         <div class="author-group__list">
+          <article class="author__card reveal" id="manila" data-delay="1">
+            <div class="author__media author__media--manila"><img src="../../assets/img/authors/manila.jpeg" alt="Portrait of Manila Tunesi" loading="lazy" /></div>
+            <div class="author__body">
+              <p class="author__eyebrow" data-i18n="authors.eyebrow">Organising team</p>
+              <h3 class="author__name">Manila Tunesi</h3>
+              <p class="section__desc" data-i18n="authors.role6">COO · Operations</p>
+              <p data-i18n="authors.bio6">A Ticino actress and theatre performer, Manila Tunesi is COO of the Merge Film Festival and runs its operations; for the first edition she sat on the selection committee.</p>
+            </div>
+          </article>
           <article class="author__card reveal" id="thomas" data-delay="1">
             <div class="author__media"><img src="../../assets/img/authors/thomas.jpg" alt="Portrait of Thomas Zaffalon" loading="lazy" /></div>
             <div class="author__body">
               <p class="author__eyebrow" data-i18n="authors.eyebrow">Organising team</p>
               <h3 class="author__name">Thomas Zaffalon</h3>
-              <p class="section__desc" data-i18n="authors.role4">CTO, Creative Technologist</p>
-              <p data-i18n="authors.bio4">Thomas Zaffalon is CTO and Creative Technologist of the Merge Film Festival. He designed and built the festival's whole digital system, from ticketing and badges to the audience vote and live translated captions.</p>
-            </div>
-          </article>
-          <article class="author__card reveal" id="davide" data-delay="1">
-            <div class="author__media"><img src="../../assets/img/authors/macchi_1.webp" alt="Portrait of Davide Macchi" loading="lazy" /></div>
-            <div class="author__body">
-              <p class="author__eyebrow" data-i18n="authors.eyebrow">Organising team</p>
-              <h3 class="author__name">Davide Macchi</h3>
-              <p class="section__desc" data-i18n="authors.role3">CCO</p>
-              <p data-i18n="authors.bio3">Davide Macchi serves as Chief Communications Officer of the Merge Film Festival, leading the festival's communications and brand identity.</p>
+              <p class="section__desc" data-i18n="authors.role4">CTO · Technology</p>
+              <p data-i18n="authors.bio4">Thomas Zaffalon is CTO of the Merge Film Festival and leads its technology. He designed and built the festival's whole digital system, from ticketing and badges to the audience vote and live translated captions.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Film selection -->
+    <!-- Programming (id kept as #selection so old links still land here) -->
     <section class="section is-on-violet author-group" id="selection" data-bg="violet">
       <span class="stain stain--br" aria-hidden="true"></span>
       <div class="container">
         <header class="author-group__header reveal">
           <p class="author__eyebrow" data-i18n="authors.catEyebrow">Team area</p>
-          <h2 class="section__title" data-i18n="authors.catSelectionTitle">Film selection</h2>
-          <p class="section__desc" data-i18n="authors.catSelectionText">The selection team researches works, authors and contemporary languages for the festival programme.</p>
-          <nav class="authors-index authors-index--compact" aria-label="Selection profiles">
-            <a class="authors-index__item" href="#martina">Martina Agueci</a>
-            <a class="authors-index__item" href="#manila">Manila Tunesi</a>
+          <h2 class="section__title" data-i18n="authors.catSelectionTitle">Programming</h2>
+          <p class="section__desc" data-i18n="authors.catSelectionText">Programming researches works, authors and contemporary languages and shapes the festival's selection.</p>
+          <nav class="authors-index authors-index--compact" aria-label="Programming profiles">
             <a class="authors-index__item" href="#lucas">Lucas Previtali</a>
-            <a class="authors-index__item" href="#fabiana">Fabiana Marino</a>
           </nav>
         </header>
         <div class="author-group__list">
-          <article class="author__card reveal" id="martina" data-delay="1">
-            <div class="author__media"><img src="../../assets/img/authors/martina.JPG" alt="Portrait of Martina Agueci" loading="lazy" /></div>
-            <div class="author__body">
-              <p class="author__eyebrow" data-i18n="authors.eyebrow">Organising team</p>
-              <h3 class="author__name">Martina Agueci</h3>
-              <p class="section__desc" data-i18n="authors.role5">Film Selector</p>
-              <p data-i18n="authors.bio5">A Swiss editor, filmmaker and audiovisual selector, Martina Agueci serves as film selector for the Merge Film Festival.</p>
-            </div>
-          </article>
-          <article class="author__card reveal" id="manila" data-delay="1">
-            <div class="author__media author__media--manila"><img src="../../assets/img/authors/manila.jpeg" alt="Portrait of Manila Tunesi" loading="lazy" /></div>
-            <div class="author__body">
-              <p class="author__eyebrow" data-i18n="authors.eyebrow">Organising team</p>
-              <h3 class="author__name">Manila Tunesi</h3>
-              <p class="section__desc" data-i18n="authors.role6">Film Selector</p>
-              <p data-i18n="authors.bio6">A Ticino actress and theatre performer, Manila Tunesi serves as film selector for the Merge Film Festival.</p>
-            </div>
-          </article>
           <article class="author__card reveal" id="lucas" data-delay="1">
             <div class="author__media"><img src="../../assets/img/authors/lucas.jpeg" alt="Portrait of Lucas Previtali" loading="lazy" /></div>
             <div class="author__body">
               <p class="author__eyebrow" data-i18n="authors.eyebrow">Organising team</p>
               <h3 class="author__name">Lucas Previtali</h3>
-              <p class="section__desc" data-i18n="authors.role7">Film Selector</p>
-              <p data-i18n="authors.bio7">Lucas Previtali is a Swiss editor and writer working in film. His work is driven by a long-standing interest in film critique and a growing focus on the aesthetics and language of digital cinema, as well as the exploration of new forms of visual storytelling. He edited the graduation short film For Your Own Good, which premiered at the Locarno Film Festival's school shorts section and was selected for the Fribourg International Film Festival. He serves as a selector of the Merge Film Festival and is currently writing his first film, an animated short.</p>
-            </div>
-          </article>
-          <article class="author__card reveal" id="fabiana" data-delay="1">
-            <div class="author__media"><img src="../../assets/img/authors/fabiana.jpeg" alt="Portrait of Fabiana Marino" loading="lazy" /></div>
-            <div class="author__body">
-              <p class="author__eyebrow" data-i18n="authors.eyebrow">Organising team</p>
-              <h3 class="author__name">Fabiana Marino</h3>
-              <p class="section__desc" data-i18n="authors.role8">Film Selector</p>
-              <p data-i18n="authors.bio8">After studying Languages, she studied cinema in Locarno and later earned a Master's degree in Film Distribution. She currently works in organisation and marketing for an independent distribution company, following film releases and the strategies that accompany their journey towards the public.</p>
+              <p class="section__desc" data-i18n="authors.role7">Head of Programming</p>
+              <p data-i18n="authors.bio7">Lucas Previtali is a Swiss editor and writer working in film. His work is driven by a long-standing interest in film critique and a growing focus on the aesthetics and language of digital cinema, as well as the exploration of new forms of visual storytelling. He edited the graduation short film For Your Own Good, which premiered at the Locarno Film Festival's school shorts section and was selected for the Fribourg International Film Festival. A film selector for the first edition, he is now Head of Programming of the Merge Film Festival and is currently writing his first film, an animated short.</p>
             </div>
           </article>
         </div>
@@ -234,6 +205,7 @@
               <p class="footer__title" data-i18n="footer.colInfo">Info</p>
               <ul class="footer__links">
                 <li><a href="../../press/index.html" data-i18n="nav.press">Press</a></li>
+                <li><a href="../../contact/authors/index.html" data-i18n="nav.team">Team</a></li>
                 <li><a href="../index.html" data-i18n="nav.contact">Contact</a></li>
               </ul>
             </div>
@@ -264,7 +236,7 @@
     </div>
   </footer>
 
-  <script src="../../assets/js/i18n/en.js?v=76"></script>
+  <script src="../../assets/js/i18n/en.js?v=77"></script>
   <script src="../../assets/js/app.js?v=15"></script>
 </body>
 </html>

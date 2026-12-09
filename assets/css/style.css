@@ -480,6 +480,10 @@ body:not(.home-page) main > .section:not(.page-hero--photo) { background: transp
   display: flex;
   flex-direction: column;
   justify-content: center;
+  /* "safe": when the items outgrow a short screen, start at the top and
+     scroll instead of centring, which pushed Home above the panel's edge
+     where it could not be reached (six items since the Team entry). */
+  justify-content: safe center;
   gap: 0;
   padding: clamp(86px, 12vh, 150px) var(--pad) clamp(40px, 8vh, 80px);
   background: var(--violet-deep);
@@ -567,7 +571,9 @@ body:not(.home-page) main > .section:not(.page-hero--photo) { background: transp
 .nav__panel a {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.4rem, 9vw, 6rem);
+  /* 10.5vh keeps all six items inside a short laptop screen (1280x650);
+     phones in portrait still get 9vw. Same value on .nav__group-toggle. */
+  font-size: clamp(2.4rem, min(9vw, 10.5vh), 6rem);
   line-height: 1.08;
   letter-spacing: 0;
   color: var(--paper);
@@ -695,7 +701,7 @@ body:not(.home-page) main > .section:not(.page-hero--photo) { background: transp
   color: var(--paper);
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.4rem, 9vw, 6rem);
+  font-size: clamp(2.4rem, min(9vw, 10.5vh), 6rem);
   line-height: 1.08;
   text-align: left;
   cursor: pointer;

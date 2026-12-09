@@ -12,8 +12,8 @@
        the English fallback in the markup never flashes (app.js removes the
        class; 3 s at most), and start downloading that language right away.
        Same choice as resolveInitialLang() in app.js. -->
-  <script>(function(){var d=document.documentElement,l=null;try{l=localStorage.getItem("mff_lang")}catch(e){}if(["en","it","fr","de"].indexOf(l)<0)l=(navigator.language||"en").slice(0,2).toLowerCase();if(["it","fr","de"].indexOf(l)>=0){d.classList.add("i18n-pending");setTimeout(function(){d.classList.remove("i18n-pending")},3000);var k=document.createElement("link");k.rel="preload";k.as="script";k.href="../assets/js/i18n/"+l+".js?v=76";document.head.appendChild(k)}})();</script>
-  <link rel="stylesheet" href="../assets/css/style.css?v=88" />
+  <script>(function(){var d=document.documentElement,l=null;try{l=localStorage.getItem("mff_lang")}catch(e){}if(["en","it","fr","de"].indexOf(l)<0)l=(navigator.language||"en").slice(0,2).toLowerCase();if(["it","fr","de"].indexOf(l)>=0){d.classList.add("i18n-pending");setTimeout(function(){d.classList.remove("i18n-pending")},3000);var k=document.createElement("link");k.rel="preload";k.as="script";k.href="../assets/js/i18n/"+l+".js?v=77";document.head.appendChild(k)}})();</script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=89" />
   <link rel="icon" href="../assets/img/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
@@ -133,7 +133,7 @@
     </section>
   </main>
 
-  <script src="../assets/js/i18n/en.js?v=76"></script>
+  <script src="../assets/js/i18n/en.js?v=77"></script>
   <script src="../assets/js/app.js?v=15"></script>
   <script src="../assets/js/vote-config.js"></script>
   <script src="../assets/js/vote.js?v=6"></script>
