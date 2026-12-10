@@ -1,0 +1,54 @@
+name: Keep the Supabase project awake
+
+# The Merge backend is on Supabase's free plan, which pauses a project after a
+# week without activity, and between editions the site can easily go a week
+# without anyone voting, buying or applying. Twice a day this asks the database
+# one tiny question through the public REST API, with the same anon key that is
+# already in assets/js/vote-config.js. That counts as activity.
+#
+# It doubles as a health check: if the database does not answer, the run fails
+# and GitHub emails whoever last edited this file.
+
+on:
+  schedule:
+    # 05:17 and 17:17 UTC. Off the hour, because GitHub's :00 queue is the
+    # busiest and the most likely to delay or drop a run.
+    - cron: "17 5,17 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write   # the last step re-enables this workflow
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: assets/js/vote-config.js
+          sparse-checkout-cone-mode: false
+
+      - name: Ask the database for one row
+        run: |
+          key=$(grep -o 'eyJ[A-Za-z0-9._-]*' assets/js/vote-config.js | head -1)
+          url="https://luciaehqndzdeszdktzp.supabase.co/rest/v1/pass_kinds?select=type&limit=1"
+          for attempt in 1 2 3; do
+            code=$(curl -s -o body.txt -w '%{http_code}' --max-time 30 "$url" \
+              -H "apikey: $key" -H "authorization: Bearer $key" || true)
+            echo "attempt $attempt: HTTP $code $(head -c 200 body.txt 2>/dev/null)"
+            [ "$code" = "200" ] && exit 0
+            sleep 20
+          done
+          echo "::error::The Supabase database did not answer. Check the project in the Supabase dashboard."
+          exit 1
+
+      - name: Keep this schedule from being switched off
+        # GitHub disables scheduled workflows in a public repository after 60
+        # days without activity on it, and between editions that can happen.
+        # Enabling the workflow again through the API resets that count.
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/supabase-keepalive.yml/enable"

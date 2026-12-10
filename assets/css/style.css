@@ -571,9 +571,10 @@ body:not(.home-page) main > .section:not(.page-hero--photo) { background: transp
 .nav__panel a {
   font-family: var(--font-display);
   font-weight: 800;
-  /* 10.5vh keeps all six items inside a short laptop screen (1280x650);
-     phones in portrait still get 9vw. Same value on .nav__group-toggle. */
-  font-size: clamp(2.4rem, min(9vw, 10.5vh), 6rem);
+  /* 9vh keeps all seven items inside a short laptop screen (1280x650);
+     it was 10.5vh for six. Phones in portrait still get 9vw. Same value on
+     .nav__group-toggle. */
+  font-size: clamp(2.4rem, min(9vw, 9vh), 6rem);
   line-height: 1.08;
   letter-spacing: 0;
   color: var(--paper);
@@ -701,7 +702,7 @@ body:not(.home-page) main > .section:not(.page-hero--photo) { background: transp
   color: var(--paper);
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.4rem, min(9vw, 10.5vh), 6rem);
+  font-size: clamp(2.4rem, min(9vw, 9vh), 6rem);
   line-height: 1.08;
   text-align: left;
   cursor: pointer;
@@ -3931,3 +3932,177 @@ html.is-lightbox-open, html.is-lightbox-open body { overflow: hidden; }
   .lightbox__prev { left: calc(50% - 64px); }
   .lightbox__next { right: calc(50% - 64px); }
 }
+
+/* ==========================================================================
+   Call for selectors — /selectors/
+
+   Colours come from currentColor and color-mix, never from the --ink tokens:
+   below 700px every section swaps cream and violet, so the form lands on cream
+   on a phone and on violet on a desktop. Anything that is not currentColor is
+   stated for both. The plates that own their colours (.sel-volunteer, the
+   menu tag) set both.
+   ========================================================================== */
+
+/* The menu entry carries a small "open call" tag after the label. */
+.nav__panel a.nav__call { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0 0.45em; }
+.nav__tag {
+  font-family: var(--font-body); font-weight: 600;
+  font-size: clamp(0.62rem, 0.22em, 0.82rem); letter-spacing: 0.14em; text-transform: uppercase;
+  line-height: 1; white-space: nowrap;
+  padding: 0.55em 0.9em; border-radius: 999px;
+  background: var(--cream); color: var(--violet-deep);
+  position: relative; top: -0.1em;
+}
+
+/* Unpaid, said first and on its own plate, always the opposite of the
+   section it sits in. */
+.sel-volunteer {
+  display: flex; flex-direction: column; gap: 6px;
+  max-width: 62ch; margin: 0 0 clamp(28px, 4vw, 44px);
+  padding: 20px 24px; border-radius: var(--radius);
+  background: #F5F3F8; color: #1A1330;
+  border: 1px solid rgba(46, 27, 82, 0.2);
+}
+.sel-volunteer__label {
+  margin: 0; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+  font-weight: 600; opacity: 0.7;
+}
+.sel-volunteer__text { margin: 0; font-size: 1.02rem; line-height: 1.55; text-wrap: pretty; }
+.is-on-cream .sel-volunteer { background: #2E1B52; color: #F5F3F8; border-color: rgba(255, 255, 255, 0.14); }
+
+.sel-perks {
+  display: grid; gap: clamp(14px, 2vw, 20px);
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0; padding: 0; list-style: none;
+}
+@media (min-width: 620px) { .sel-perks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 980px) { .sel-perks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sel-perk {
+  min-width: 0; padding: 22px 22px 24px; border-radius: var(--radius);
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+.sel-perk__icon {
+  display: block; margin: 0 0 14px;
+  font-family: var(--font-display); font-weight: 700; font-size: 0.8rem;
+  letter-spacing: 0.12em; opacity: 0.5;
+}
+.sel-perk__title { margin: 0 0 8px; font-size: 1.15rem; font-weight: 800; line-height: 1.25; }
+.sel-perk__text { margin: 0; font-size: 0.95rem; line-height: 1.55; opacity: 0.82; text-wrap: pretty; }
+
+/* Four steps: one column, then two by two, then a row of four. */
+.sel-steps {
+  display: grid; gap: clamp(16px, 2.4vw, 24px);
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0; padding: 0; list-style: none; counter-reset: none;
+}
+@media (min-width: 640px) { .sel-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .sel-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.sel-step {
+  min-width: 0; padding: 22px 22px 24px; border-radius: var(--radius);
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+.sel-step__num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; margin: 0 0 16px; border-radius: 50%;
+  border: 1px solid currentColor;
+  font-family: var(--font-display); font-weight: 700; font-size: 1rem;
+}
+.sel-step__title { margin: 0 0 8px; font-size: 1.15rem; font-weight: 800; }
+.sel-step__text { margin: 0; font-size: 0.95rem; line-height: 1.55; opacity: 0.82; text-wrap: pretty; }
+
+.sel-who {
+  max-width: 68ch; margin-top: clamp(40px, 6vw, 64px);
+  padding-top: clamp(28px, 4vw, 40px);
+  border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+.sel-who__title { margin: 0 0 10px; font-size: 1.3rem; font-weight: 800; }
+.sel-who__text { margin: 0; font-size: 1.02rem; line-height: 1.65; opacity: 0.85; text-wrap: pretty; }
+
+/* ---- the form ----------------------------------------------------------- */
+
+.sel-form { max-width: 720px; }
+.is-on-violet .sel-form { color-scheme: dark; }
+.sel-form fieldset { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
+.sel-form legend { padding: 0; }
+.sel-form .form__field { min-width: 0; }
+.sel-form .form__field > .pass-form__label { margin-bottom: 6px; }
+.sel-form .form__field > .pass-form__label + .pass-form__hint { margin-top: -2px; }
+.sel-optional {
+  margin-left: 6px; font-size: 0.74rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.55;
+}
+
+/* Selects drawn like the text fields next to them, with a chevron made of
+   two gradients so it can follow currentColor. */
+.sel-form select {
+  width: 100%; min-width: 0; padding: 14px 40px 14px 16px; border-radius: 14px;
+  font: inherit; color: inherit; text-overflow: ellipsis;
+  -webkit-appearance: none; appearance: none;
+  background-color: color-mix(in srgb, var(--cream) 60%, transparent);
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 21px) 52%, calc(100% - 16px) 52%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  border: 1px solid var(--line-on-cream);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.is-on-violet .sel-form select {
+  background-color: rgba(15, 15, 18, 0.18); border-color: var(--line-on-violet);
+}
+.sel-form select:focus {
+  outline: none; border-color: var(--violet); box-shadow: 0 0 0 3px rgba(75, 46, 131, 0.18);
+}
+.is-on-violet .sel-form select:focus {
+  border-color: var(--cream); box-shadow: 0 0 0 3px rgba(243, 242, 239, 0.22);
+}
+.sel-form select option { color: #1A1330; background: #fff; }
+.is-on-violet .sel-form select option { color: var(--paper); background: var(--violet-deep); }
+
+.sel-phone { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: 10px; }
+.sel-phone > * { min-width: 0; }
+@media (max-width: 420px) { .sel-phone { grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); } }
+
+/* Age is two digits: it gets a narrow column beside the country, at any width. */
+.pass-form__row.sel-row--age { grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); }
+
+.sel-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sel-form .pass-radio { padding: 10px 14px; font-size: 0.9rem; line-height: 1.3; }
+/* .form__field input would turn every box into a full-width text field. */
+.sel-form .form__field .pass-radio input {
+  width: auto; padding: 0; margin: 0; flex: 0 0 auto;
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+}
+.sel-form input[type="checkbox"], .sel-form input[type="radio"] { accent-color: var(--violet); }
+.is-on-violet .sel-form input[type="checkbox"], .is-on-violet .sel-form input[type="radio"] { accent-color: var(--cream); }
+.sel-form .pass-consent { margin: 0 0 12px; opacity: 0.88; }
+.sel-consents { margin: 8px 0 20px; }
+.sel-other { margin-top: 12px; }
+.sel-form textarea { min-height: 150px; }
+.sel-form textarea.sel-notes { min-height: 96px; }
+
+.sel-form { --sel-bad: #c43c3c; }
+.is-on-violet .sel-form { --sel-bad: #f2a9a9; }
+.sel-form .is-invalid input:not([type="checkbox"]):not([type="radio"]),
+.sel-form .is-invalid select,
+.sel-form .is-invalid textarea { border-color: var(--sel-bad); }
+.sel-form .is-invalid .pass-radio { border-color: color-mix(in srgb, var(--sel-bad) 70%, transparent); }
+.sel-err { margin: 7px 0 0; font-size: 0.84rem; color: var(--sel-bad); }
+.sel-count { margin: 6px 2px 0; font-size: 0.78rem; text-align: right; opacity: 0.6; font-variant-numeric: tabular-nums; }
+.sel-count.is-over { opacity: 1; color: var(--sel-bad); font-weight: 600; }
+.sel-form .form__status.is-err { color: var(--sel-bad); }
+.is-on-violet .sel-form .form__status.is-ok { color: #9be3b4; }
+.sel-form .btn[disabled] { opacity: 0.6; cursor: progress; }
+
+/* The honeypot: off screen, out of the tab order, ignored by screen readers. */
+.sel-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.sel-done { max-width: 720px; }
+.sel-done[hidden] { display: none; }
+.sel-done:focus { outline: none; }
+
+.sel-contact { margin: 22px 0 0; font-size: 0.92rem; opacity: 0.75; }
+.sel-contact a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

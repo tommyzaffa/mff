@@ -11,8 +11,8 @@
        the English fallback in the markup never flashes (app.js removes the
        class; 3 s at most), and start downloading that language right away.
        Same choice as resolveInitialLang() in app.js. -->
-  <script>(function(){var d=document.documentElement,l=null;try{l=localStorage.getItem("mff_lang")}catch(e){}if(["en","it","fr","de"].indexOf(l)<0)l=(navigator.language||"en").slice(0,2).toLowerCase();if(["it","fr","de"].indexOf(l)>=0){d.classList.add("i18n-pending");setTimeout(function(){d.classList.remove("i18n-pending")},3000);var k=document.createElement("link");k.rel="preload";k.as="script";k.href="../../assets/js/i18n/"+l+".js?v=77";document.head.appendChild(k)}})();</script>
-  <link rel="stylesheet" href="../../assets/css/style.css?v=89" />
+  <script>(function(){var d=document.documentElement,l=null;try{l=localStorage.getItem("mff_lang")}catch(e){}if(["en","it","fr","de"].indexOf(l)<0)l=(navigator.language||"en").slice(0,2).toLowerCase();if(["it","fr","de"].indexOf(l)>=0){d.classList.add("i18n-pending");setTimeout(function(){d.classList.remove("i18n-pending")},3000);var k=document.createElement("link");k.rel="preload";k.as="script";k.href="../../assets/js/i18n/"+l+".js?v=78";document.head.appendChild(k)}})();</script>
+  <link rel="stylesheet" href="../../assets/css/style.css?v=90" />
   <link rel="icon" href="../../assets/img/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/apple-touch-icon.png">
@@ -29,9 +29,9 @@
       <span class="brand__text">Merge Film Festival</span>
     </a>
     <div class="nav__actions">
-      <a class="nav__cta-btn" href="../../2026/index.html">
-        <span class="nav__cta-long" data-i18n="nav.editionLong">2026 edition</span>
-        <span class="nav__cta-short" data-i18n="nav.editionShort">2026</span>
+      <a class="nav__cta-btn" href="../../selectors/index.html">
+        <span class="nav__cta-long" data-i18n="nav.selectorsLong">Be a selector</span>
+        <span class="nav__cta-short" data-i18n="nav.selectorsShort">Apply</span>
       </a>
       <div class="nav__lang-switch" aria-label="Language switch">
         <a class="nav__lang-option" data-lang="it" href="#">IT</a>
@@ -54,6 +54,7 @@
           <a href="../../gallery/index.html" data-i18n="nav.gallery">Gallery</a>
           <a href="../../press/index.html" data-i18n="nav.press">Press</a>
           <a href="../../contact/authors/index.html" data-i18n="nav.team">Team</a>
+          <a class="nav__call" href="../../selectors/index.html"><span data-i18n="nav.selectors">Selectors</span><span class="nav__tag" data-i18n="nav.openCall">Open call</span></a>
           <a href="../../contact/index.html" data-i18n="nav.contact">Contact</a>
           <div class="nav__panel-lang" aria-label="Language switch">
             <a data-lang="it" href="#">IT</a><a data-lang="en" href="#">EN</a><a data-lang="fr" href="#">FR</a><a data-lang="de" href="#">DE</a>
@@ -147,6 +148,7 @@
               <ul class="footer__links">
                 <li><a href="../../press/index.html" data-i18n="nav.press">Press</a></li>
                 <li><a href="../../contact/authors/index.html" data-i18n="nav.team">Team</a></li>
+                <li><a href="../../selectors/index.html" data-i18n="nav.selectors">Selectors</a></li>
                 <li><a href="../../contact/index.html" data-i18n="nav.contact">Contact</a></li>
               </ul>
             </div>
@@ -177,7 +179,7 @@
     </div>
   </footer>
 
-  <script src="../../assets/js/i18n/en.js?v=77"></script>
+  <script src="../../assets/js/i18n/en.js?v=78"></script>
   <script src="../../assets/js/app.js?v=15"></script>
 </body>
 </html>

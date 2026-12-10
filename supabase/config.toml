@@ -39,3 +39,8 @@ verify_jwt = false
 # Authenticated operator actions; public config contains only the read-only key.
 [functions.live-captions]
 verify_jwt = false
+
+# The call for selectors on /selectors/: anyone can apply, so no JWT. Rate
+# limited per address; it stores the application and mails the office.
+[functions.selector-apply]
+verify_jwt = false

@@ -23,8 +23,8 @@
        the English fallback in the markup never flashes (app.js removes the
        class; 3 s at most), and start downloading that language right away.
        Same choice as resolveInitialLang() in app.js. -->
-  <script>(function(){var d=document.documentElement,l=null;try{l=localStorage.getItem("mff_lang")}catch(e){}if(["en","it","fr","de"].indexOf(l)<0)l=(navigator.language||"en").slice(0,2).toLowerCase();if(["it","fr","de"].indexOf(l)>=0){d.classList.add("i18n-pending");setTimeout(function(){d.classList.remove("i18n-pending")},3000);var k=document.createElement("link");k.rel="preload";k.as="script";k.href="assets/js/i18n/"+l+".js?v=77";document.head.appendChild(k)}})();</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=89" />
+  <script>(function(){var d=document.documentElement,l=null;try{l=localStorage.getItem("mff_lang")}catch(e){}if(["en","it","fr","de"].indexOf(l)<0)l=(navigator.language||"en").slice(0,2).toLowerCase();if(["it","fr","de"].indexOf(l)>=0){d.classList.add("i18n-pending");setTimeout(function(){d.classList.remove("i18n-pending")},3000);var k=document.createElement("link");k.rel="preload";k.as="script";k.href="assets/js/i18n/"+l+".js?v=78";document.head.appendChild(k)}})();</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=90" />
   <link rel="icon" href="assets/img/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
@@ -77,9 +77,9 @@
     </a>
 
     <div class="nav__actions">
-      <a class="nav__cta-btn" href="2026/index.html">
-        <span class="nav__cta-long" data-i18n="nav.editionLong">2026 edition</span>
-        <span class="nav__cta-short" data-i18n="nav.editionShort">2026</span>
+      <a class="nav__cta-btn" href="selectors/index.html">
+        <span class="nav__cta-long" data-i18n="nav.selectorsLong">Be a selector</span>
+        <span class="nav__cta-short" data-i18n="nav.selectorsShort">Apply</span>
       </a>
 
       <div class="nav__lang-switch" aria-label="Language switch">
@@ -104,6 +104,7 @@
           <a href="gallery/index.html" data-i18n="nav.gallery">Gallery</a>
           <a href="press/index.html" data-i18n="nav.press">Press</a>
           <a href="contact/authors/index.html" data-i18n="nav.team">Team</a>
+          <a class="nav__call" href="selectors/index.html"><span data-i18n="nav.selectors">Selectors</span><span class="nav__tag" data-i18n="nav.openCall">Open call</span></a>
           <a href="contact/index.html" data-i18n="nav.contact">Contact</a>
           <div class="nav__panel-lang" aria-label="Language switch">
             <a data-lang="it" href="#">IT</a>
@@ -153,6 +154,16 @@
         <div class="carousel carousel--news reveal" data-delay="1" aria-label="News carousel" tabindex="0">
           <div class="carousel__stage">
             <div class="carousel__track news-track">
+            <article class="card news-card">
+              <img class="news__img" src="assets/img/gallery/2026/merge-film-festival-2026-35-youth-jury-notes-sm.jpg" alt="The Youth Jury taking notes in the hall, Saturday 3 October" data-i18n-attr="alt:gallery.p2026_35" loading="lazy" />
+              <div class="news__body">
+                <p class="news__meta"><span data-i18n="home.news27Date">10 December 2026</span> • News</p>
+                <h3 class="news__title" data-i18n="home.news27Title">We are looking for selectors</h3>
+                <p class="news__text" data-i18n="home.news27Text">Watch the AI films submitted to Merge 2027 and help choose the programme. Voluntary, from wherever you are, with a badge for every day of the festival.</p>
+                <a class="btn news__link" href="selectors/index.html" data-i18n="home.news27Link">Apply</a>
+              </div>
+            </article>
+
             <article class="card news-card">
               <img class="news__img" src="assets/img/gallery/2026/merge-film-festival-2026-09-wall-e-full-house-sm.jpg" alt="The main hall full of students for WALL·E, Friday 2 October" data-i18n-attr="alt:gallery.p2026_09" loading="lazy" />
               <div class="news__body">
@@ -436,6 +447,7 @@
               <ul class="footer__links">
                 <li><a href="press/index.html" data-i18n="nav.press">Press</a></li>
                 <li><a href="contact/authors/index.html" data-i18n="nav.team">Team</a></li>
+                <li><a href="selectors/index.html" data-i18n="nav.selectors">Selectors</a></li>
                 <li><a href="contact/index.html" data-i18n="nav.contact">Contact</a></li>
               </ul>
             </div>
@@ -468,7 +480,7 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="assets/js/i18n/en.js?v=77"></script>
+  <script src="assets/js/i18n/en.js?v=78"></script>
   <script src="assets/js/app.js?v=15"></script>
 
   <!-- Google Maps -->

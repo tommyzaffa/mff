@@ -127,8 +127,13 @@ export function layout(opts: {
   // Overrides the "why you are getting this" line. The default speaks to an
   // applicant; the internal review email goes to the office instead.
   why?: string;
+  // Overrides the edition dates under the masthead and in the footer. Mail
+  // that is not about the 2026 festival (the call for selectors) says where
+  // the festival is instead of when the last one was.
+  dates?: string;
 }): string {
-  const f = FOOTER[opts.locale || "it"] || FOOTER.it;
+  const base = FOOTER[opts.locale || "it"] || FOOTER.it;
+  const f = opts.dates ? { ...base, dates: opts.dates } : base;
 
   const cta = opts.cta
     ? `<tr><td style="padding:6px 0 2px">

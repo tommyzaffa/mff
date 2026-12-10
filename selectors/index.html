@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#4B2E83" />
+  <title>Become a selector — Merge Film Festival</title>
+  <meta name="description" content="Open call: join the selection team of Merge Film Festival, Switzerland’s first film festival dedicated to AI. Watch the films submitted for 2027 and help choose the programme. A voluntary role, with a badge for every day of the festival and access to the industry events." />
+
+  <link rel="canonical" href="https://mergefestival.ch/selectors/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Merge Film Festival" />
+  <meta property="og:title" content="Become a selector — Merge Film Festival" />
+  <meta property="og:description" content="Open call: watch the AI films submitted to Merge 2027 and help choose the programme. A voluntary role, with a badge for every day of the festival and access to the industry events." />
+  <meta property="og:url" content="https://mergefestival.ch/selectors/" />
+  <meta property="og:image" content="https://mergefestival.ch/assets/img/og/merge-film-festival-2026.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The main hall of Cinema Lux full of students for WALL·E at Merge Film Festival 2026" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Hold the page back until app.js has applied a non-English language, so
+       the English fallback in the markup never flashes (app.js removes the
+       class; 3 s at most), and start downloading that language right away.
+       Same choice as resolveInitialLang() in app.js. -->
+  <script>(function(){var d=document.documentElement,l=null;try{l=localStorage.getItem("mff_lang")}catch(e){}if(["en","it","fr","de"].indexOf(l)<0)l=(navigator.language||"en").slice(0,2).toLowerCase();if(["it","fr","de"].indexOf(l)>=0){d.classList.add("i18n-pending");setTimeout(function(){d.classList.remove("i18n-pending")},3000);var k=document.createElement("link");k.rel="preload";k.as="script";k.href="../assets/js/i18n/"+l+".js?v=78";document.head.appendChild(k)}})();</script>
+  <link rel="stylesheet" href="../assets/css/style.css?v=90" />
+  <link rel="icon" href="../assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+</head>
+
+<body>
+  <div id="bgCanvas"></div>
+  <div id="bgMesh"></div>
+  <div id="bgGrain"></div>
+
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Home">
+      <span class="brand__mark"><img src="../assets/img/favicon-96.png" alt="" aria-hidden="true" /></span>
+      <span class="brand__text">Merge Film Festival</span>
+    </a>
+    <div class="nav__actions">
+      <a class="nav__cta-btn" href="#apply">
+        <span class="nav__cta-long" data-i18n="nav.selectorsLong">Be a selector</span>
+        <span class="nav__cta-short" data-i18n="nav.selectorsShort">Apply</span>
+      </a>
+      <div class="nav__lang-switch" aria-label="Language switch">
+        <a class="nav__lang-option" data-lang="it" href="#">IT</a>
+        <a class="nav__lang-option" data-lang="en" href="#">ENG</a>
+        <a class="nav__lang-option" data-lang="fr" href="#">FR</a>
+        <a class="nav__lang-option" data-lang="de" href="#">DE</a>
+      </div>
+      <div class="nav__dropdown">
+        <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false"><span data-i18n="nav.menu">Menu</span></button>
+        <div class="nav__panel">
+          <a href="../index.html" data-i18n="nav.home">Home</a>
+          <div class="nav__group">
+            <button class="nav__group-toggle" type="button" aria-expanded="false" aria-controls="navEditions"><span data-i18n="nav.editions">Editions</span></button>
+            <div class="nav__sub" id="navEditions">
+              <div class="nav__sub-inner">
+                <a class="nav__sub-link" href="../2026/index.html"><span class="nav__sub-year">2026</span><span class="nav__sub-label" data-i18n="nav.edition2026">First edition</span></a>
+              </div>
+            </div>
+          </div>
+          <a href="../gallery/index.html" data-i18n="nav.gallery">Gallery</a>
+          <a href="../press/index.html" data-i18n="nav.press">Press</a>
+          <a href="../contact/authors/index.html" data-i18n="nav.team">Team</a>
+          <a class="nav__call" href="index.html"><span data-i18n="nav.selectors">Selectors</span><span class="nav__tag" data-i18n="nav.openCall">Open call</span></a>
+          <a href="../contact/index.html" data-i18n="nav.contact">Contact</a>
+          <div class="nav__panel-lang" aria-label="Language switch">
+            <a data-lang="it" href="#">IT</a><a data-lang="en" href="#">EN</a><a data-lang="fr" href="#">FR</a><a data-lang="de" href="#">DE</a>
+          </div>
+          <button class="nav__panel-close" type="button" aria-label="Close menu"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section page-hero page-hero--photo is-on-cream" data-bg="photo" id="top">
+      <span class="stain stain--br" aria-hidden="true"></span>
+      <div class="container reveal">
+        <p class="page-hero__kicker" data-i18n="sel.kicker">Open call · 2027 edition</p>
+        <h1 class="page-hero__title" data-i18n="sel.title">Become a selector</h1>
+        <p class="page-hero__subtitle" data-i18n="sel.subtitle">Hundreds of AI films reach Merge from all over the world. Watch them with us and help choose the ones that make the second edition.</p>
+        <div class="page-hero__actions">
+          <a class="btn" href="#apply" data-i18n="sel.ctaApply">Apply now</a>
+          <a class="btn btn--ghost" href="#role" data-i18n="sel.ctaRole">What it involves</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- The role and what it gives back. Unpaid is said first, in its own
+         plate, so nobody applies thinking otherwise. -->
+    <section class="section is-on-violet" data-bg="violet" id="role">
+      <span class="stain stain--tl" aria-hidden="true"></span>
+      <div class="container">
+        <header class="section__header reveal">
+          <p class="block-eyebrow" data-i18n="sel.roleEyebrow">The role</p>
+          <h2 class="section__title" data-i18n="sel.roleTitle">What a selector does</h2>
+          <p class="section__desc" data-i18n="sel.roleDesc">Selectors watch the films submitted to the festival, rate each one with a short note and talk through the strongest with the programming team. The films in competition come out of that work.</p>
+        </header>
+
+        <div class="sel-volunteer reveal" data-delay="1">
+          <p class="sel-volunteer__label" data-i18n="sel.volLabel">Voluntary role</p>
+          <p class="sel-volunteer__text" data-i18n="sel.volText">Selecting for Merge is unpaid: it is volunteer work, and we would rather say so up front. Here is what you get in return.</p>
+        </div>
+
+        <ul class="sel-perks">
+          <li class="sel-perk reveal" data-delay="1">
+            <span class="sel-perk__icon" aria-hidden="true">01</span>
+            <h3 class="sel-perk__title" data-i18n="sel.perk1Title">A badge for every day</h3>
+            <p class="sel-perk__text" data-i18n="sel.perk1Text">Your festival badge, valid for all the days of the festival: screenings, talks, masterclasses and ceremonies.</p>
+          </li>
+          <li class="sel-perk reveal" data-delay="2">
+            <span class="sel-perk__icon" aria-hidden="true">02</span>
+            <h3 class="sel-perk__title" data-i18n="sel.perk2Title">Industry events and networking</h3>
+            <p class="sel-perk__text" data-i18n="sel.perk2Text">Access to the industry events, where you meet the directors, the jurors, the guests and the partners of the festival.</p>
+          </li>
+          <li class="sel-perk reveal" data-delay="3">
+            <span class="sel-perk__icon" aria-hidden="true">03</span>
+            <h3 class="sel-perk__title" data-i18n="sel.perk3Title">AI cinema before anyone else</h3>
+            <p class="sel-perk__text" data-i18n="sel.perk3Text">For the first edition about 370 films arrived from all over the world. You see the new ones first, and you help decide which reach the screen.</p>
+          </li>
+          <li class="sel-perk reveal" data-delay="1">
+            <span class="sel-perk__icon" aria-hidden="true">04</span>
+            <h3 class="sel-perk__title" data-i18n="sel.perk4Title">From wherever you are</h3>
+            <p class="sel-perk__text" data-i18n="sel.perk4Text">The films are watched online, on the festival’s platform. You choose how much time to give, from half a day a week upwards.</p>
+          </li>
+          <li class="sel-perk reveal" data-delay="2">
+            <span class="sel-perk__icon" aria-hidden="true">05</span>
+            <h3 class="sel-perk__title" data-i18n="sel.perk5Title">Your name in the credits</h3>
+            <p class="sel-perk__text" data-i18n="sel.perk5Text">The selection team is credited on the festival’s website, and on request we write you a certificate of your role, for your CV or your studies.</p>
+          </li>
+          <li class="sel-perk reveal" data-delay="3">
+            <span class="sel-perk__icon" aria-hidden="true">06</span>
+            <h3 class="sel-perk__title" data-i18n="sel.perk6Title">A young team, a new festival</h3>
+            <p class="sel-perk__text" data-i18n="sel.perk6Text">Merge is Switzerland’s first film festival dedicated to AI, and it is still taking shape. Your eye counts from the second edition onwards.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section is-on-cream" data-bg="cream" id="how">
+      <div class="container">
+        <header class="section__header reveal">
+          <p class="block-eyebrow" data-i18n="sel.howEyebrow">How it works</p>
+          <h2 class="section__title" data-i18n="sel.howTitle">From the form to the festival</h2>
+          <p class="section__desc" data-i18n="sel.howDesc">Two short steps, and then the films.</p>
+        </header>
+
+        <ol class="sel-steps">
+          <li class="sel-step reveal" data-delay="1">
+            <span class="sel-step__num" aria-hidden="true">1</span>
+            <h3 class="sel-step__title" data-i18n="sel.step1Title">You apply</h3>
+            <p class="sel-step__text" data-i18n="sel.step1Text">Fill in the form below: it takes about ten minutes. We read every application.</p>
+          </li>
+          <li class="sel-step reveal" data-delay="2">
+            <span class="sel-step__num" aria-hidden="true">2</span>
+            <h3 class="sel-step__title" data-i18n="sel.step2Title">A short test</h3>
+            <p class="sel-step__text" data-i18n="sel.step2Text">If your profile is a fit, we write to you with a film we have chosen. You watch it and send us a short review of it. That is the whole second step.</p>
+          </li>
+          <li class="sel-step reveal" data-delay="3">
+            <span class="sel-step__num" aria-hidden="true">3</span>
+            <h3 class="sel-step__title" data-i18n="sel.step3Title">You join the team</h3>
+            <p class="sel-step__text" data-i18n="sel.step3Text">The programming team shows you how the selection works, and you start watching the films submitted for 2027, at your own pace.</p>
+          </li>
+          <li class="sel-step reveal" data-delay="4">
+            <span class="sel-step__num" aria-hidden="true">4</span>
+            <h3 class="sel-step__title" data-i18n="sel.step4Title">At the festival</h3>
+            <p class="sel-step__text" data-i18n="sel.step4Text">Your badge, the industry events, and the films you helped choose on the big screen at Cinema Lux.</p>
+          </li>
+        </ol>
+
+        <div class="sel-who reveal" data-delay="1">
+          <h3 class="sel-who__title" data-i18n="sel.whoTitle">Who we are looking for</h3>
+          <p class="sel-who__text" data-i18n="sel.whoText">People who love cinema and are curious about what AI is doing to it: students, critics, filmmakers, programmers, people who work with images or with technology. There is no formal requirement. What counts is a careful eye, a few honest lines on each film, and keeping to the time you promise. Languages help: the films come from every continent.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The application -->
+    <section class="section is-on-violet section--pre-footer" data-bg="violet" id="apply">
+      <span class="stain stain--tl" aria-hidden="true"></span>
+      <div class="container">
+        <header class="section__header reveal">
+          <p class="block-eyebrow" data-i18n="sel.formEyebrow">Application</p>
+          <h2 class="section__title" data-i18n="sel.formTitle">Apply to the selection team</h2>
+          <p class="section__desc" data-i18n="sel.formDesc">Every field is required except the phone number and the notes.</p>
+        </header>
+
+        <form class="form-card pass-form sel-form reveal" id="selForm" novalidate>
+          <div class="pass-form__row">
+            <div class="form__field" data-field="first_name">
+              <label class="pass-form__label" for="selFirst" data-i18n="sel.fFirst">First name</label>
+              <input id="selFirst" type="text" name="first_name" autocomplete="given-name" maxlength="80" required />
+            </div>
+            <div class="form__field" data-field="last_name">
+              <label class="pass-form__label" for="selLast" data-i18n="sel.fLast">Last name</label>
+              <input id="selLast" type="text" name="last_name" autocomplete="family-name" maxlength="80" required />
+            </div>
+          </div>
+
+          <div class="form__field" data-field="email">
+            <label class="pass-form__label" for="selEmail" data-i18n="sel.fEmail">Email</label>
+            <input id="selEmail" type="email" name="email" autocomplete="email" maxlength="254" spellcheck="false" required />
+          </div>
+
+          <div class="form__field" data-field="phone">
+            <label class="pass-form__label" for="selPhone"><span data-i18n="sel.fPhone">Phone</span> <span class="sel-optional" data-i18n="sel.optional">optional</span></label>
+            <div class="sel-phone">
+              <select id="selPhoneCc" name="phone_cc" aria-label="Country code" data-i18n-attr="aria-label:sel.fPhoneCc"></select>
+              <input id="selPhone" type="tel" name="phone" autocomplete="tel-national" inputmode="tel" maxlength="24"
+                     placeholder="Number" data-i18n-attr="placeholder:sel.fPhonePh" />
+            </div>
+          </div>
+
+          <div class="pass-form__row sel-row--age">
+            <div class="form__field" data-field="age">
+              <label class="pass-form__label" for="selAge" data-i18n="sel.fAge">Age</label>
+              <input id="selAge" type="number" name="age" inputmode="numeric" min="14" max="99" step="1" required />
+            </div>
+            <div class="form__field" data-field="country">
+              <label class="pass-form__label" for="selCountry" data-i18n="sel.fCountry">Country you live in</label>
+              <select id="selCountry" name="country" autocomplete="country" required>
+                <option value="" data-i18n="sel.fCountryPick">Choose…</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="form__field sel-group" data-field="languages">
+            <legend class="pass-form__label" data-i18n="sel.fLangs">Languages you speak</legend>
+            <p class="pass-form__hint" data-i18n="sel.fLangsHint">Tick every language you could watch a film in or write a review in, and add any others below.</p>
+            <div class="sel-chips">
+              <label class="pass-radio"><input type="checkbox" name="languages" value="it" /><span lang="it">Italiano</span></label>
+              <label class="pass-radio"><input type="checkbox" name="languages" value="en" /><span lang="en">English</span></label>
+              <label class="pass-radio"><input type="checkbox" name="languages" value="fr" /><span lang="fr">Français</span></label>
+              <label class="pass-radio"><input type="checkbox" name="languages" value="de" /><span lang="de">Deutsch</span></label>
+              <label class="pass-radio"><input type="checkbox" name="languages" value="es" /><span lang="es">Español</span></label>
+              <label class="pass-radio"><input type="checkbox" name="languages" value="pt" /><span lang="pt">Português</span></label>
+              <label class="pass-radio"><input type="checkbox" name="languages" value="zh" /><span lang="zh">中文</span></label>
+            </div>
+            <input class="sel-other" type="text" name="languages_other" maxlength="200" aria-label="Other languages"
+                   placeholder="Other languages" data-i18n-attr="placeholder:sel.fLangsOther;aria-label:sel.fLangsOther" />
+          </fieldset>
+
+          <div class="form__field" data-field="experience">
+            <label class="pass-form__label" for="selExp" data-i18n="sel.fExp">Your experience in the field</label>
+            <p class="pass-form__hint" id="selExpHint" data-i18n="sel.fExpHint">Film, festivals, criticism, studies, work with AI or with images: anything that tells us how you watch films. If you are starting out, tell us that too.</p>
+            <textarea id="selExp" name="experience" maxlength="3000" data-max-words="300" aria-describedby="selExpHint" required></textarea>
+          </div>
+
+          <fieldset class="form__field sel-group" data-field="availability">
+            <legend class="pass-form__label" data-i18n="sel.fTime">How much time can you give to the selection?</legend>
+            <p class="pass-form__hint" data-i18n="sel.fTimeHint">On average, during the selection months.</p>
+            <div class="sel-chips">
+              <label class="pass-radio"><input type="radio" name="availability" value="half_day" required /><span data-i18n="sel.tHalf">Half a day a week</span></label>
+              <label class="pass-radio"><input type="radio" name="availability" value="one_day" /><span data-i18n="sel.tOne">One day a week</span></label>
+              <label class="pass-radio"><input type="radio" name="availability" value="two_days" /><span data-i18n="sel.tTwo">Two days a week</span></label>
+              <label class="pass-radio"><input type="radio" name="availability" value="three_plus" /><span data-i18n="sel.tThree">Three days or more a week</span></label>
+            </div>
+          </fieldset>
+
+          <div class="form__field" data-field="motivation">
+            <label class="pass-form__label" for="selWhy" data-i18n="sel.fWhy">Why do you want to join the Merge selection team?</label>
+            <textarea id="selWhy" name="motivation" maxlength="3000" data-max-words="300" required></textarea>
+          </div>
+
+          <div class="form__field" data-field="notes">
+            <label class="pass-form__label" for="selNotes"><span data-i18n="sel.fNotes">Additional notes</span> <span class="sel-optional" data-i18n="sel.optional">optional</span></label>
+            <p class="pass-form__hint" id="selNotesHint" data-i18n="sel.fNotesHint">Anything else you would like us to know.</p>
+            <textarea class="sel-notes" id="selNotes" name="notes" maxlength="2000" data-max-words="150" aria-describedby="selNotesHint"></textarea>
+          </div>
+
+          <!-- Invisible to people, irresistible to bots. -->
+          <div class="sel-hp" aria-hidden="true">
+            <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+
+          <div class="sel-consents" data-field="consent">
+            <label class="pass-consent">
+              <input type="checkbox" name="volunteer" required />
+              <span data-i18n="sel.cVolunteer">I understand that the selection is voluntary, unpaid work.</span>
+            </label>
+            <label class="pass-consent">
+              <input type="checkbox" name="privacy" required />
+              <span data-i18n-html="sel.cPrivacy">I agree that my data is used to assess my application, as described in the <a href="../legal/privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span>
+            </label>
+          </div>
+
+          <button class="btn" type="submit" data-submit data-i18n="sel.submit">Send application</button>
+          <p class="form__status" data-status role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="form-card pass-result sel-done" data-done hidden tabindex="-1">
+          <h2 data-i18n="sel.doneTitle">Application sent</h2>
+          <p data-done-body></p>
+          <p data-i18n="sel.doneNext">If your profile is a fit, we will write to you about the next step: a short review of a film we choose for you.</p>
+          <a class="btn btn--ghost" href="../index.html" data-i18n="sel.doneBack">Back to the site</a>
+        </div>
+
+        <p class="sel-contact" data-i18n-html="sel.contact">Questions about the role? Write to <a href="mailto:info@mergefestival.ch?subject=Selection%20team">info@mergefestival.ch</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer" data-bg="violet">
+    <div class="footer__wrap">
+      <div class="container">
+        <div class="footer__top">
+          <p class="footer__eyebrow">Merge Film Festival</p>
+          <h2 class="footer__headline" data-i18n="footer.headline">See you at the festival.</h2>
+          <p class="footer__lead" data-i18n="footer.lead">The first film festival in Switzerland entirely dedicated to AI.</p>
+          <div class="footer__cta">
+            <a class="btn" href="../2026/index.html" data-i18n="nav.editionCta">Relive the 2026 edition</a>
+          </div>
+        </div>
+        <div class="footer__panel">
+          <div class="footer__grid">
+            <div>
+              <p class="footer__title" data-i18n="footer.colExplore">Explore</p>
+              <ul class="footer__links">
+                <li><a href="../index.html" data-i18n="nav.home">Home</a></li>
+                <li><a href="../2026/index.html" data-i18n="nav.editionLong">2026 edition</a></li>
+                <li><a href="../gallery/index.html" data-i18n="nav.gallery">Gallery</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="footer__title" data-i18n="footer.colInfo">Info</p>
+              <ul class="footer__links">
+                <li><a href="../press/index.html" data-i18n="nav.press">Press</a></li>
+                <li><a href="../contact/authors/index.html" data-i18n="nav.team">Team</a></li>
+                <li><a href="index.html" data-i18n="nav.selectors">Selectors</a></li>
+                <li><a href="../contact/index.html" data-i18n="nav.contact">Contact</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="footer__title" data-i18n="footer.colUpdates">Get updates</p>
+              <p class="footer__small" data-i18n="footer.updatesText">Workshop announcements, schedule drops, winners — no spam.</p>
+              <form class="nl-form nl-form--violet" novalidate>
+                <input class="nl-form__input" type="email" name="email" autocomplete="email" required
+                       placeholder="Your email address" data-i18n-attr="placeholder:footer.nlPlaceholder" aria-label="Email address" />
+                <button class="nl-form__btn" type="submit" data-i18n="footer.nlCta">Subscribe</button>
+                <p class="nl-form__status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+          <div class="footer__bottom">
+            <div class="footer__legal">
+              <p class="footer__tiny">© <span>2026</span> Merge Film Festival</p>
+              <p class="footer__tiny"><span data-i18n="footer.credit">Website design &amp; development —</span> <a href="https://www.tommyzaffa.com" target="_blank" rel="noopener noreferrer">Thomas Zaffalon</a></p>
+              <p class="footer__tiny">
+                <a href="../legal/terms.html" data-i18n="footer.terms">Terms &amp; Conditions</a> —
+                <a href="../legal/privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+              </p>
+            </div>
+            <a class="footer__tiny" href="#top" data-i18n="footer.backTop">Back to top</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n/en.js?v=78"></script>
+  <script src="../assets/js/app.js?v=15"></script>
+  <script src="../assets/js/selectors.js?v=2"></script>
+</body>
+</html>
